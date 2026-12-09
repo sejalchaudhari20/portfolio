@@ -1,0 +1,75 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@200;300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+:root {
+  --primary: #733dd9;              /* Deeper rich violet for better text contrast */
+  --secondary: #4a2d82;            /* Rich dark grape */
+  --accent: #f1ecfc;               /* Soft glowing pastel violet */
+  --bg-obsidian: #f7f5fd;          /* Clean lavender-tinged soft white */
+  --surface-slate: #ffffff;        /* Pure crisp white card surface */
+  --surface-slate-light: #ece7f7;  /* High-contrast element hover surface */
+  --text-platinum: #120921;        /* Deep obsidian-violet text */
+  --text-pewter: #594f71;          /* Darker readable amethyst slate text */
+  --border-chrome: #dfd6f5;        /* Light bright clean borders */
+  --hover-gold: #8247f0;           /* Vibrant violet hover state */
+  --scrollbar-track: #f7f5fd;
+  --scrollbar-thumb: #dfd6f5;
+}
+
+.dark {
+  --primary: #8750f7;              /* Vibrant Electric Violet */
+  --secondary: #dddbff;            /* Muted Lavender Silver */
+  --accent: #2a1454;               /* Rich Deep Purple-Indigo */
+  --bg-obsidian: #0f0715;          /* Deepest Velvet Violet */
+  --surface-slate: #140c1c;        /* Sleek Glass Card Surface (Purple-Slate) */
+  --surface-slate-light: #1d112c;  /* Active Surface Card */
+  --text-platinum: #ffffff;        /* Pure White */
+  --text-pewter: #9a90af;          /* Soft Muted Lavender */
+  --border-chrome: #221430;        /* Deep Purple Border Lines */
+  --hover-gold: #9b6bff;           /* Electric Purple Hover */
+  --scrollbar-track: #0f0715;
+  --scrollbar-thumb: #2a1454;
+}
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Sora", "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+  --color-bg-obsidian: var(--bg-obsidian);
+  --color-surface-slate: var(--surface-slate);
+  --color-surface-slate-light: var(--surface-slate-light);
+  --color-text-platinum: var(--text-platinum);
+  --color-text-pewter: var(--text-pewter);
+  --color-border-chrome: var(--border-chrome);
+  --color-hover-gold: var(--hover-gold);
+}
+
+@layer base {
+  body {
+    @apply font-sans bg-bg-obsidian text-text-platinum antialiased selection:bg-primary/30 selection:text-white overflow-x-hidden transition-colors duration-300;
+  }
+  
+  header, section, div, footer, p, span, h1, h2, h3, h4, input, textarea, select, button {
+    @apply transition-colors duration-300;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
