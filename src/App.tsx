@@ -14,6 +14,7 @@ import CaseStudiesSection from './components/CaseStudiesSection';
 import ContactForm from './components/ContactForm';
 import AiAssistant from './components/AiAssistant';
 import { motion } from 'motion/react';
+import { Analytics } from '@vercel/analytics/react';
 
 const FadeIn = ({ children, delay = 0 }: { children: React.ReactNode, delay?: number }) => (
   <motion.div
@@ -179,6 +180,9 @@ export default function App() {
 
         </div>
       </footer>
+
+      {/* Vercel Web Analytics */}
+      <Analytics />
 
     </div>
   );
